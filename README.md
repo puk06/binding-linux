@@ -419,4 +419,4 @@ make test
 
 ## ライセンス
 
-MIT
+GPL 3.0
