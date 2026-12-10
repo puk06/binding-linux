@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Launcher for running binding-linux directly from a checkout."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+from binding_linux.cli import main  # noqa: E402
+
+raise SystemExit(main())

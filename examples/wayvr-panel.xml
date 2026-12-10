@@ -1,0 +1,39 @@
+<!--
+  Example WayVR panel for binding-linux.
+
+  Install the launcher in ~/.local/bin first:
+      ln -sf "$PWD/binding-linux" ~/.local/bin/binding-linux
+
+  WayVR's ShellExec runs through sh -c, so quote the Application:Command
+  argument.  Use the ~/.local/bin symlink rather than a repository path
+  containing spaces.
+-->
+<Panel>
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:mic"'>
+    <label text="Mic" />
+  </Button>
+
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:action_menu"'>
+    <label text="Action Menu" />
+  </Button>
+
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:quick_menu"'>
+    <label text="Quick Menu" />
+  </Button>
+
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:personal_mirror"'>
+    <label text="Mirror" />
+  </Button>
+
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:camera"'>
+    <label text="Camera" />
+  </Button>
+
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:gesture_toggle"'>
+    <label text="Gestures" />
+  </Button>
+
+  <Button _press='::ShellExec $HOME/.local/bin/binding-linux "VRChat:jump"'>
+    <label text="Jump" />
+  </Button>
+</Panel>

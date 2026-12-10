@@ -1,0 +1,45 @@
+# binding-linux configuration
+#
+# The daemon holds a connection to the OpenXR layer loaded inside games.
+# The CLI sends a short request and exits.
+
+[daemon]
+# Unix socket used by the CLI.
+socket = "$XDG_RUNTIME_DIR/binding-linux.sock"
+
+# Abstract Unix socket used by the in-game OpenXR layer.
+# The layer also honors BINDING_LINUX_LAYER_SOCKET.
+layer_socket = "binding-linux-layer"
+
+# How long a plain "press" is held, in milliseconds.
+pulse_ms = 150
+
+# Used when a command is written without "App:".
+#default_app = "VRChat"
+
+[apps.VRChat]
+# xrizer reports the Windows executable name as the OpenXR application name.
+match = ["VRChat"]
+
+# Built-in VRChat aliases (mic, action_menu, mirror, camera, ...).
+preset = "vrchat"
+
+# Optional custom aliases.  Raw action names such as "global/mic" already
+# work without an entry here.
+[apps.VRChat.commands.speak]
+action = "global/mic"
+type = "press"
+description = "Toggle microphone"
+
+[apps.VRChat.commands.walk]
+action = "global/move"
+type = "hold"
+value = [0.0, 1.0]
+ms = 1000
+hand = "any"
+
+# Example for another OpenVR/OpenXR game.  Actions are discovered from the
+# game's OpenXR action manifest and can be listed with:
+#   binding-linux list MyGame
+#[apps.MyGame]
+#match = ["MyGame"]
